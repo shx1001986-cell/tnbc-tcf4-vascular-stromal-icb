@@ -1,0 +1,46 @@
+category,item,n_obs,metric,value,source_file,notes
+GSE176078_TCF4_Positivity,Cancer Epithelial,10836,pct_expressed,3.13,w2_scrna_celltype_expr.csv,mean_log1p_cp10k=0.0223; total_umi=420
+GSE176078_TCF4_Positivity,Normal Epithelial,957,pct_expressed,4.08,w2_scrna_celltype_expr.csv,mean_log1p_cp10k=0.0391; total_umi=46
+GSE176078_TCF4_Positivity,CAFs,2551,pct_expressed,62.6,w2_scrna_celltype_expr.csv,mean_log1p_cp10k=1.1417; total_umi=5071
+GSE176078_TCF4_Positivity,Endothelial,1383,pct_expressed,64.93,w2_scrna_celltype_expr.csv,mean_log1p_cp10k=1.3217; total_umi=4168
+GSE176078_TCF4_Positivity,PVL,1264,pct_expressed,37.74,w2_scrna_celltype_expr.csv,mean_log1p_cp10k=0.6531; total_umi=1104
+GSE176078_TCF4_Positivity,Myeloid: pDC,170,pct_expressed,86.47,w2_scrna_celltype_expr.csv,mean_log1p_cp10k=1.8283; total_umi=686
+GSE176078_TCF4_Positivity,Myeloid: Macrophage,4027,pct_expressed,37.89,w2_scrna_celltype_expr.csv,mean_log1p_cp10k=0.3930; total_umi=2536
+GSE176078_TCF4_Positivity,Myeloid: Monocyte/cDC,2225,pct_expressed,25.26,w2_scrna_celltype_expr.csv,mean_log1p_cp10k=0.2419; total_umi=920
+GSE176078_TCF4_Positivity,T-cells,14456,pct_expressed,1.34,w2_scrna_celltype_expr.csv,mean_log1p_cp10k=0.0190; total_umi=272
+GSE176078_TCF4_Positivity,B-cells,1976,pct_expressed,35.93,w2_scrna_celltype_expr.csv,mean_log1p_cp10k=0.6475; total_umi=1178
+GSE176078_TCF4_Positivity,Plasmablasts,2667,pct_expressed,28.65,w2_scrna_celltype_expr.csv,mean_log1p_cp10k=0.2705; total_umi=1056
+GSE246613_CAF_Subtypes,myCAF_TCF4_pos_pct,26754,positivity_pct,56.6,w3_gse246613_caf_subtypes.csv,TCF4_mean=0.8453
+GSE246613_CAF_Subtypes,myCAF_TCF7L2_pos_pct,26754,positivity_pct,16.98,w3_gse246613_caf_subtypes.csv,TCF4_mean=0.8453
+GSE246613_CAF_Subtypes,myCAF_CSF1_pos_pct,26754,positivity_pct,26.71,w3_gse246613_caf_subtypes.csv,TCF4_mean=0.8453
+GSE246613_CAF_Subtypes,myCAF_ZEB1_pos_pct,26754,positivity_pct,24.09,w3_gse246613_caf_subtypes.csv,TCF4_mean=0.8453
+GSE246613_CAF_Subtypes,myCAF_SNAI2_pos_pct,26754,positivity_pct,29.06,w3_gse246613_caf_subtypes.csv,TCF4_mean=0.8453
+GSE246613_CAF_Subtypes,myCAF_FAP_pos_pct,26754,positivity_pct,68.85,w3_gse246613_caf_subtypes.csv,TCF4_mean=0.8453
+GSE246613_CAF_Subtypes,iCAF_TCF4_pos_pct,28255,positivity_pct,44.89,w3_gse246613_caf_subtypes.csv,TCF4_mean=0.7514
+GSE246613_CAF_Subtypes,iCAF_TCF7L2_pos_pct,28255,positivity_pct,29.63,w3_gse246613_caf_subtypes.csv,TCF4_mean=0.7514
+GSE246613_CAF_Subtypes,iCAF_CSF1_pos_pct,28255,positivity_pct,18.66,w3_gse246613_caf_subtypes.csv,TCF4_mean=0.7514
+GSE246613_CAF_Subtypes,iCAF_ZEB1_pos_pct,28255,positivity_pct,16.1,w3_gse246613_caf_subtypes.csv,TCF4_mean=0.7514
+GSE246613_CAF_Subtypes,iCAF_SNAI2_pos_pct,28255,positivity_pct,17.2,w3_gse246613_caf_subtypes.csv,TCF4_mean=0.7514
+GSE246613_CAF_Subtypes,iCAF_FAP_pos_pct,28255,positivity_pct,29.21,w3_gse246613_caf_subtypes.csv,TCF4_mean=0.7514
+GSE246613_Longitudinal_Medians,NR_Resistant_myCAF_of_CAF,9,Base->PD1->RTPD1_medians,0.2989 -> 0.4706 -> 0.0788,w3_gse246613_paired_trajectories.csv,P_B_RT=0.2500; n_P_RT=10; P_P_RT=0.1309
+GSE246613_Longitudinal_Medians,NR_Resistant_TCF4_in_myCAF,6,Base->PD1->RTPD1_medians,0.8509 -> 0.7155 -> 0.9577,w3_gse246613_paired_trajectories.csv,P_B_RT=0.8438; n_P_RT=6; P_P_RT=0.6875
+GSE246613_Longitudinal_Medians,NR_Resistant_cancer_frac_ni,11,Base->PD1->RTPD1_medians,0.1403 -> 0.2881 -> 0.0676,w3_gse246613_paired_trajectories.csv,P_B_RT=0.5771; n_P_RT=11; P_P_RT=0.4648
+GSE246613_Longitudinal_Medians,R2_RTRescued_myCAF_of_CAF,10,Base->PD1->RTPD1_medians,0.5049 -> 0.6448 -> 0.6412,w3_gse246613_paired_trajectories.csv,P_B_RT=0.1602; n_P_RT=12; P_P_RT=0.5195
+GSE246613_Longitudinal_Medians,R2_RTRescued_TCF4_in_myCAF,8,Base->PD1->RTPD1_medians,0.9335 -> 0.8244 -> 0.8315,w3_gse246613_paired_trajectories.csv,P_B_RT=0.0781; n_P_RT=9; P_P_RT=0.4258
+GSE246613_Longitudinal_Medians,R2_RTRescued_cancer_frac_ni,14,Base->PD1->RTPD1_medians,0.6212 -> 0.4613 -> 0.1170,w3_gse246613_paired_trajectories.csv,P_B_RT=0.0009; n_P_RT=13; P_P_RT=0.0034
+GSE246613_Longitudinal_Medians,R1_BaseHot_myCAF_of_CAF,9,Base->PD1->RTPD1_medians,0.5113 -> 0.4503 -> 0.2727,w3_gse246613_paired_trajectories.csv,P_B_RT=0.3594; n_P_RT=7; P_P_RT=0.5781
+GSE246613_Longitudinal_Medians,R1_BaseHot_TCF4_in_myCAF,6,Base->PD1->RTPD1_medians,0.9618 -> 0.8541 -> 0.8644,w3_gse246613_paired_trajectories.csv,P_B_RT=0.4375; n_P_RT=6; P_P_RT=1.0000
+GSE246613_Longitudinal_Medians,R1_BaseHot_cancer_frac_ni,9,Base->PD1->RTPD1_medians,0.2484 -> 0.1440 -> 0.0265,w3_gse246613_paired_trajectories.csv,P_B_RT=0.0273; n_P_RT=9; P_P_RT=0.0977
+GSE246613_Longitudinal_Medians,R_All_myCAF_of_CAF,19,Base->PD1->RTPD1_medians,0.5113 -> 0.6174 -> 0.6000,w3_gse246613_paired_trajectories.csv,P_B_RT=0.6226; n_P_RT=19; P_P_RT=0.4460
+GSE246613_Longitudinal_Medians,R_All_TCF4_in_myCAF,14,Base->PD1->RTPD1_medians,0.9335 -> 0.8392 -> 0.8475,w3_gse246613_paired_trajectories.csv,P_B_RT=0.0906; n_P_RT=15; P_P_RT=0.4212
+GSE246613_Longitudinal_Medians,R_All_cancer_frac_ni,23,Base->PD1->RTPD1_medians,0.2885 -> 0.3090 -> 0.0718,w3_gse246613_paired_trajectories.csv,P_B_RT=0.0000; n_P_RT=22; P_P_RT=0.0008
+ISPY2_InterCorrelations,Pooled_TNBC_152_M2_TAM_z_vs_CD8_T_z,152,Spearman_r,0.4518,Supplementary_Data_ISPY2_PatientLevel.csv,P=5.1635e-09
+ISPY2_InterCorrelations,Pooled_TNBC_152_TCF4_Niche_z_vs_CD8_T_z,152,Spearman_r,-0.0594,Supplementary_Data_ISPY2_PatientLevel.csv,P=4.6744e-01
+ISPY2_InterCorrelations,Pooled_TNBC_152_TCF4_z_vs_CD8_T_z,152,Spearman_r,-0.007,Supplementary_Data_ISPY2_PatientLevel.csv,P=9.3222e-01
+ISPY2_InterCorrelations,Pooled_TNBC_152_TCF4_z_vs_TCF4_Niche_z,152,Spearman_r,0.7633,Supplementary_Data_ISPY2_PatientLevel.csv,P=2.9437e-30
+ISPY2_InterCorrelations,Pooled_IO_TNBC_50_M2_TAM_z_vs_CD8_T_z,50,Spearman_r,0.4508,Supplementary_Data_ISPY2_PatientLevel.csv,P=1.0198e-03
+ISPY2_InterCorrelations,Pooled_IO_TNBC_50_TCF4_Niche_z_vs_CD8_T_z,50,Spearman_r,-0.1444,Supplementary_Data_ISPY2_PatientLevel.csv,P=3.1709e-01
+ISPY2_InterCorrelations,Pooled_IO_TNBC_50_TCF4_z_vs_CD8_T_z,50,Spearman_r,0.0238,Supplementary_Data_ISPY2_PatientLevel.csv,P=8.6985e-01
+ISPY2_InterCorrelations,Pooled_IO_TNBC_50_TCF4_z_vs_TCF4_Niche_z,50,Spearman_r,0.6054,Supplementary_Data_ISPY2_PatientLevel.csv,P=3.1916e-06
+scRNA_Depth_Ratio,GSE246613_Cancer_total_counts_median_ratio,50185,TCF4pos_over_TCF4neg,2.836,w3_gse246613_non_immune_extracted.parquet,TCF4+=7175.5 vs TCF4-=2530.0
+scRNA_Depth_Ratio,GSE176078_Cancer_nCount_RNA_median_ratio,10836,TCF4pos_over_TCF4neg,1.738,w2_gse176078_tnbc_subset.h5ad,TCF4+=16308.0 vs TCF4-=9384.0

@@ -1,0 +1,8 @@
+gene,chrom,tss_hg38,strand,total_verified_datasets,n_datasets_peak_5kb,n_peaks_5kb,max_score_5kb,closest_peak_bp_5kb,n_datasets_peak_50kb,n_peaks_50kb,max_score_50kb,datasets_with_5kb_peak,n_promoter_CANNTG,n_promoter_CACCTG,n_promoter_CAGCTG
+ZEB1,chr10,31319216,+,4,3,3,1509.0,-826.0,3,3,1509.0,SRX1491250;SRX1491252;SRX220960,8,1,2
+SNAI2,chr8,48921429,-,4,2,4,1000.0,-356.0,4,8,1618.0,ENCSR922RFY;SRX1491250,13,3,2
+CSF1,chr1,109910849,+,4,2,2,307.0,-4449.0,2,9,363.0,SRX1491250;SRX1491252,14,2,3
+ACSL4,chrX,109733257,-,4,1,1,86.0,-283.0,1,1,86.0,SRX1491252,14,2,1
+GPX4,chr19,1103994,+,4,0,0,0.0,,4,32,847.0,,11,4,1
+VIM,chr10,17228241,+,4,2,4,567.0,214.0,3,8,567.0,SRX1491250;SRX1491252,9,0,1
+CSF1R,chr5,150086554,-,4,2,2,556.0,4509.0,3,13,871.0,SRX1491250;SRX1491252,17,4,0

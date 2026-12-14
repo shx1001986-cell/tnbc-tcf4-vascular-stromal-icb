@@ -1,0 +1,15 @@
+# Verified Python 3.12.13 environment for TNBC bHLH TCF4 multi-omics study
+numpy>=1.26.0
+pandas>=2.2.0
+scipy>=1.13.0
+statsmodels>=0.14.2
+scikit-learn>=1.5.0
+lifelines>=0.29.0
+matplotlib>=3.9.0
+seaborn>=0.13.2
+openpyxl>=3.1.2
+requests>=2.31.0
+# Optional for full raw scRNA-seq / spatial reprocessing:
+# anndata>=0.10.8
+# scanpy>=1.10.0
+# pyarrow>=16.0.0
