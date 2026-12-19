@@ -10,7 +10,7 @@ Official reproducible code and de-identified source data repository (**Release `
 > ¹Department of Radiation Oncology, The First Hospital of Lanzhou University, Lanzhou 730000, Gansu, China  
 > ²The First Clinical Medical College, Lanzhou University, Lanzhou 730000, Gansu, China  
 > ³Department of Breast Surgery, The First Hospital of Lanzhou University, Lanzhou 730000, Gansu, China  
-> ⁴Department of Oncology, First Hospital of Lanzhou University, Lanzhou 730000, Gansu, China  
+> ⁴Department of Oncology, The First Hospital of Lanzhou University, Lanzhou 730000, Gansu, China  
 > †These authors contributed equally: Hongxin Su, Juanjuan Guo, Xiaobin Zhang.  
 > \*Correspondence: Jingru Yang (`ldyy_yangjr@lzu.edu.cn`)  
 > **Funding:** National Natural Science Foundation of China (Grant No. 82460558); Wu Jieping Medical Foundation Clinical Research Special Fund (Grant No. 320.6750, 2022-21-61); Joint Research Foundation of Gansu Province (Grant No. 25JRRA1250); Intramural Research Fund of The First Hospital of Lanzhou University (Grant No. ldyyyn2025-226).
