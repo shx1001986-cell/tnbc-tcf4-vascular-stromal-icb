@@ -3,7 +3,7 @@
 [![License: MIT](https://img.shields.io/badge/License-MIT-blue.svg)](LICENSE)
 [![Python 3.12](https://img.shields.io/badge/Python-3.12-3776AB.svg)](requirements.txt)
 
-[GitHub](https://github.com/shx1001986-cell/tnbc-tcf4-vascular-stromal-icb) | [Zenodo (previous version)](https://doi.org/10.5281/zenodo.25421961)
+[GitHub](https://github.com/shx1001986-cell/tnbc-tcf4-vascular-stromal-icb) | [![Zenodo v1.1.2](https://zenodo.org/badge/DOI/10.5281/zenodo.25433131.svg)](https://doi.org/10.5281/zenodo.25433131)
 
 v1.1.2 adds the Table S8A Keller_MP_x_IO separation and convergence audit with Firth inference and the Table S8N cohort-relaxed sensitivity model.
 
