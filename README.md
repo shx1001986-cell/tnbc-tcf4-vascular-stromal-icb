@@ -3,7 +3,7 @@
 [![License: MIT](https://img.shields.io/badge/License-MIT-blue.svg)](LICENSE)
 [![Python 3.12](https://img.shields.io/badge/Python-3.12-3776AB.svg)](requirements.txt)
 
-Official reproducible code and de-identified source data repository (**Release `v1.1.0`**) accompanying the manuscript:
+Official reproducible code and de-identified source data repository (**Release `v1.1.1`**) accompanying the manuscript:
 
 > **bHLH *TCF4* vascular–stromal program associates with neoadjuvant immunotherapy nonresponse in triple-negative breast cancer**  
 > Hongxin Su¹<sup>,†</sup>, Juanjuan Guo²<sup>,†</sup>, Xiaobin Zhang³<sup>,†</sup>, Qinqin Ma², Fei Su⁴, and Jingru Yang⁴<sup>,\*</sup>  
@@ -49,7 +49,7 @@ Expected verified output (zero numerical drift against Table 1, Table 2, and Sup
 .
 ├── README.md                                         # Overview, replication guide, and public accessions
 ├── LICENSE                                           # MIT License
-├── CITATION.cff                                      # Standardized citation metadata (v1.1.0)
+├── CITATION.cff                                      # Standardized citation metadata (v1.1.1)
 ├── SHA256SUMS.txt                                    # SHA-256 checksums for all data and script files
 ├── requirements.txt                                  # Verified Python 3.12.13 dependencies
 ├── reproduce_key_results.py                          # Standalone 16-assertion verification script
@@ -60,7 +60,7 @@ Expected verified output (zero numerical drift against Table 1, Table 2, and Sup
 │   ├── Supplementary_Data_Unified_scRNA_DE.csv       # Unified linear-CP10K cancer-epithelial DE table
 │   ├── Supplementary_Table_S0_ISPY2_Baseline.csv     # 7-cohort attrition flow & 10-arm I-SPY2 baseline
 │   ├── Supplementary_Data_D14_Descriptive_Stats.csv  # Descriptive summary statistics
-│   ├── Supplementary_Tables_npjBC.xlsx               # Complete 9-sheet Supplementary Tables workbook (S0–S8Q)
+│   ├── Supplementary_Tables_npjBC.xlsx               # Complete 9-sheet Supplementary Tables workbook (S0–S8R)
 │   └── ...                                           # Derived summary CSVs for ChIP-seq, scRNA-seq, Visium, RPPA
 ├── results/                                          # Locked summary metric snapshots
 └── scripts/                                          # End-to-end multi-omics analysis and sensitivity audit scripts
@@ -86,6 +86,7 @@ Raw bulk matrices, single-cell objects, spatial Visium slides, and ChIP-seq BED 
 ## 4. Computational Reproducibility Notes
 
 - **Nomenclature Guardrail**: Programmatically separates bHLH ***TCF4*** (E2-2; Entrez GeneID `6925`, HGNC `11634`, UniProt `P15884`) from canonical Wnt effector ***TCF7L2*** (GeneID `6934`, HGNC `11641`, UniProt `Q9NQB0`).
-- **Standardization & Seed**: All within-cohort Z-score standardizations and composite score re-standardizations use unbiased sample standard deviation (`ddof = 1`). All stochastic procedures (bootstrap CIs, 5-fold stratified OOF-CV splits, nested Ridge tuning, spatial permutations) are locked to `seed = 42`.
-- **Firth Penalized Regression**: Implemented via an analytical Jeffreys-prior penalized-likelihood Newton–Raphson solver in Python (`NumPy`/`SciPy`, `scipy.optimize.brentq` for exact 95% profile-likelihood CIs and PLRT, verified against finite-difference gradients to `< 10⁻⁵`, matching R `logistf(pl=TRUE)`).
+- **Standardization & Random Seeds**: All within-cohort Z-score standardizations and composite score re-standardizations in the locked manuscript pipeline use sample standard deviation with Bessel's correction (`ddof = 1`). Random seeds are fixed as follows: Visium 10,000× spatial spot-label permutation uses `seed = 2026`, whereas the 500-gene detection-matched spatial background null and all other stochastic procedures (bootstrap CIs, 5-fold stratified OOF-CV splits, nested Ridge tuning) use `seed = 42`.
+- **Script Provenance & Legacy Archive**: Exploratory scripts under `scripts/01_bioinfo/` (early development drafts that occasionally used default `ddof = 0` or unharmonized parameters) are retained strictly as an archival record. All manuscript tables, figures, and supplementary workbooks are generated exclusively by the unified `ddof = 1` production pipeline (`20_unify_ddof1_and_fdr.py`, `run_v43_statistical_audits.py` through `run_v46_forensic_check.py`, and `update_excel_v46.py`).
+- **Firth Penalized Regression**: Implemented via an analytical Jeffreys-prior penalized-likelihood Newton–Raphson solver in Python (`NumPy`/`SciPy`, `scipy.optimize.brentq` for penalized profile-likelihood 95% CIs and PLRT, verified against finite-difference gradients to `< 10⁻⁵`, matching R `logistf(pl=TRUE)`). Complete convergence, zero-Wald-fallback verification (`21/21` converged, `0` fallbacks), and uniform 64-test Firth BH-FDR audit for all `EPV < 10` models in Table S5 are reported in `Table_S8R`.
 - **License**: Released under the [MIT License](LICENSE).
