@@ -1,7 +1,7 @@
 cff-version: 1.2.0
 message: "If you use this code or data package, please cite the accompanying manuscript and Zenodo archive."
 title: "bHLH TCF4 vascular-stromal program associates with neoadjuvant immunotherapy nonresponse in triple-negative breast cancer"
-version: "1.1.0"
+version: "1.1.1"
 date-released: "2026-12-19"
 license: MIT
 authors:

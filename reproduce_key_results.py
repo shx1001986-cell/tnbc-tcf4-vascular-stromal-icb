@@ -235,9 +235,9 @@ def verify_table_s0_mp_reconciliation(pt: pd.DataFrame) -> Dict[str, int]:
     pt_mp1 = int((pt["mp_bin"] == 0).sum())
     pt_mp2 = int((pt["mp_bin"] == 1).sum())
 
-    # Cross-check Excel workbook Table_S0_Cohorts_Baseline matches CSV Part A
+    # Cross-check Excel workbook Table_S0_Cohort_Baseline matches CSV Part A
     wb = openpyxl.load_workbook(TABLES_XLSX, data_only=True)
-    ws0 = wb["Table_S0_Cohorts_Baseline"]
+    ws0 = wb["Table_S0_Cohort_Baseline"]
     xl_rows = [[ws0.cell(r, c).value for c in range(1, ws0.max_column + 1)] for r in range(1, ws0.max_row + 1)]
     xl_194 = [r for r in xl_rows if r[0] == "Part_A_All_7_Cohorts_Flow" and "GSE194040" in str(r[1])][0]
     xl_173 = [r for r in xl_rows if r[0] == "Part_A_All_7_Cohorts_Flow" and "GSE173839" in str(r[1])][0]
@@ -369,7 +369,7 @@ def main() -> None:
     assert s0_chk["total_diff"] == 0
     assert m_s5 == 64 and max_err_s5 <= 1e-6
 
-    print("\n[ALL 16 REPLICATION ASSERTIONS PASSED WITH ZERO NUMERICAL DRIFT — ALL PASS]")
+    print("\n[All 16 replication checks passed within specified tolerances — ALL PASS]")
 
 
 if __name__ == "__main__":
