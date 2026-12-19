@@ -1,0 +1,23 @@
+# Python environments & caches
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+.pytest_cache/
+
+# Raw public downloads (too large for GitHub; see README.md for accessions)
+data/raw/
+*.h5ad
+*.rds
+*.fastq*
+*.bam
+*.tar.gz
+*.zip
+
+# OS / editor junk
+.DS_Store
+Thumbs.db
+~$*.docx
+~$*.xlsx
+.vscode/
+.idea/
