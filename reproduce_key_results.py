@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """
-Standalone 5-Second Reviewer Replication Script (v1.1.0)
+Standalone 5-Second Reviewer Replication Script (v1.1.2)
 ========================================================
 Manuscript:
   "bHLH TCF4 vascular-stromal program associates with neoadjuvant immunotherapy
@@ -281,7 +281,7 @@ def verify_table_s5_bh_fdr() -> Tuple[int, float]:
 
 def main() -> None:
     print("=" * 82)
-    print("STANDALONE REPLICATION (v1.1.0): bHLH TCF4 Vascular-Stromal Program in TNBC")
+    print("STANDALONE REPLICATION (v1.1.2): bHLH TCF4 Vascular-Stromal Program in TNBC")
     print("=" * 82)
     pt = pd.read_csv(DATA_CSV)
     pt["ResearchID"] = pt["ResearchID"].astype(str)

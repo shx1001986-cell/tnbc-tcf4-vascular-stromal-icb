@@ -3,7 +3,11 @@
 [![License: MIT](https://img.shields.io/badge/License-MIT-blue.svg)](LICENSE)
 [![Python 3.12](https://img.shields.io/badge/Python-3.12-3776AB.svg)](requirements.txt)
 
-Official reproducible code and de-identified source data repository (**Release `v1.1.1`**) accompanying the manuscript:
+[GitHub](https://github.com/shx1001986-cell/tnbc-tcf4-vascular-stromal-icb) | [Zenodo (previous version)](https://doi.org/10.5281/zenodo.25421961)
+
+v1.1.2 adds the Table S8A Keller_MP_x_IO separation and convergence audit with Firth inference and the Table S8N cohort-relaxed sensitivity model.
+
+Official reproducible code and de-identified source data repository (**Release `v1.1.2`**) accompanying the manuscript:
 
 > **bHLH *TCF4* vascular–stromal program associates with neoadjuvant immunotherapy nonresponse in triple-negative breast cancer**  
 > Hongxin Su¹<sup>,†</sup>, Juanjuan Guo²<sup>,†</sup>, Xiaobin Zhang³<sup>,†</sup>, Qinqin Ma², Fei Su⁴, and Jingru Yang⁴<sup>,\*</sup>  
@@ -49,7 +53,7 @@ Expected verified output (zero numerical drift against Table 1, Table 2, and Sup
 .
 ├── README.md                                         # Overview, replication guide, and public accessions
 ├── LICENSE                                           # MIT License
-├── CITATION.cff                                      # Standardized citation metadata (v1.1.1)
+├── CITATION.cff                                      # Standardized citation metadata (v1.1.2)
 ├── SHA256SUMS.txt                                    # SHA-256 checksums for all data and script files
 ├── requirements.txt                                  # Verified Python 3.12.13 dependencies
 ├── reproduce_key_results.py                          # Standalone 16-assertion verification script
