@@ -3,11 +3,13 @@
 [![License: MIT](https://img.shields.io/badge/License-MIT-blue.svg)](LICENSE)
 [![Python 3.12](https://img.shields.io/badge/Python-3.12-3776AB.svg)](requirements.txt)
 
-[GitHub](https://github.com/shx1001986-cell/tnbc-tcf4-vascular-stromal-icb) | [![Zenodo v1.1.2](https://zenodo.org/badge/DOI/10.5281/zenodo.25433131.svg)](https://doi.org/10.5281/zenodo.25433131)
+[GitHub](https://github.com/shx1001986-cell/tnbc-tcf4-vascular-stromal-icb)
 
-v1.1.2 adds the Table S8A Keller_MP_x_IO separation and convergence audit with Firth inference and the Table S8N cohort-relaxed sensitivity model.
+v1.1.3 extends replication to 18 checks, including the Table S8A separation audit and Table S8N cohort-relaxed analysis, and updates author identifiers, the data dictionary and file integrity checks.
 
-Official reproducible code and de-identified source data repository (**Release `v1.1.2`**) accompanying the manuscript:
+The previous release added the Table S8A Keller_MP_x_IO separation and convergence audit with Firth inference and the Table S8N cohort-relaxed sensitivity model.
+
+Official reproducible code and de-identified source data repository (**Release `v1.1.3`**) accompanying the manuscript:
 
 > **bHLH *TCF4* vascular–stromal program associates with neoadjuvant immunotherapy nonresponse in triple-negative breast cancer**  
 > Hongxin Su¹<sup>,†</sup>, Juanjuan Guo²<sup>,†</sup>, Xiaobin Zhang³<sup>,†</sup>, Qinqin Ma², Fei Su⁴, and Jingru Yang⁴<sup>,\*</sup>  
@@ -21,7 +23,7 @@ Official reproducible code and de-identified source data repository (**Release `
 
 ## 1. Quick Start: One-Click Standalone Replication (Zero External Downloads)
 
-All 16 locked manuscript assertions—covering primary I-SPY2 clinical interaction models, proliferation-adjusted models, low-EPV Firth penalized logistic regression, Keller symmetric dual-interaction (`Mitotic_Score × IO`), single-platform (`GPL20078`-only) sensitivity, within-sample single-sample rank scoring, PARPi + platinum negative controls, *CSF1*-ablated sensitivity, strictly fold-internal 5-fold stratified OOF-CV (`seed = 42`, `ddof = 1`), `Table_S0` MammaPrint Part A/Part B reconciliation, and `Table_S5` extended `m = 64` BH-FDR verification—can be reproduced directly from the included de-identified tables in `data/`:
+All 18 checks—covering primary I-SPY2 clinical interaction models, proliferation-adjusted models, low-EPV Firth penalized logistic regression, Keller symmetric dual-interaction (`Mitotic_Score × IO`), single-platform (`GPL20078`-only) sensitivity, within-sample single-sample rank scoring, PARPi + platinum negative controls, *CSF1*-ablated sensitivity, strictly fold-internal 5-fold stratified OOF-CV (`seed = 42`, `ddof = 1`), `Table_S0` MammaPrint Part A/Part B reconciliation, and `Table_S5` extended `m = 64` BH-FDR verification—can be reproduced directly from the included de-identified tables in `data/`:
 
 ```bash
 pip install -r requirements.txt
@@ -53,10 +55,11 @@ Expected verified output (zero numerical drift against Table 1, Table 2, and Sup
 .
 ├── README.md                                         # Overview, replication guide, and public accessions
 ├── LICENSE                                           # MIT License
-├── CITATION.cff                                      # Standardized citation metadata (v1.1.2)
+├── CITATION.cff                                      # Standardized citation metadata (v1.1.3)
+├── .gitattributes                                    # Preserve deposited byte sequences
 ├── SHA256SUMS.txt                                    # SHA-256 checksums for all data and script files
 ├── requirements.txt                                  # Verified Python 3.12.13 dependencies
-├── reproduce_key_results.py                          # Standalone 16-assertion verification script
+├── reproduce_key_results.py                          # Standalone 18-check verification script
 ├── data/
 │   ├── DATA_DICTIONARY.md                            # Column-level documentation for included tables
 │   ├── Supplementary_Data_ISPY2_PatientLevel.csv     # De-identified n=841 HER2- I-SPY2 patient-level table
@@ -94,3 +97,15 @@ Raw bulk matrices, single-cell objects, spatial Visium slides, and ChIP-seq BED 
 - **Script Provenance & Legacy Archive**: Exploratory scripts under `scripts/01_bioinfo/` (early development drafts that occasionally used default `ddof = 0` or unharmonized parameters) are retained strictly as an archival record. All manuscript tables, figures, and supplementary workbooks are generated exclusively by the unified `ddof = 1` production pipeline (`20_unify_ddof1_and_fdr.py`, `run_v43_statistical_audits.py` through `run_v46_forensic_check.py`, and `update_excel_v46.py`).
 - **Firth Penalized Regression**: Implemented via an analytical Jeffreys-prior penalized-likelihood Newton–Raphson solver in Python (`NumPy`/`SciPy`, `scipy.optimize.brentq` for penalized profile-likelihood 95% CIs and PLRT, verified against finite-difference gradients to `< 10⁻⁵`, matching R `logistf(pl=TRUE)`). Complete convergence, zero-Wald-fallback verification (`21/21` converged, `0` fallbacks), and uniform 64-test Firth BH-FDR audit for all `EPV < 10` models in Table S5 are reported in `Table_S8R`.
 - **License**: Released under the [MIT License](LICENSE).
+
+
+## Additional checks in v1.1.3
+
+17. **Table S8A.** Refit all 12 Keller models. In the TNBC MP × IO model all four MP1 patients receiving IO had non-pCR. The conventional fit is expected to warn and fail convergence. Use the Firth estimate (OR 3.7574, profile 95% CI 1.5303–11.0658, PLRT P = 0.002835). The script checks full and constrained score residuals, both profile limits and fallback flags.
+18. **Table S8N-1.** Allow cohort-specific baseline score slopes and treatment main effects while estimating one score × IO interaction in 152 patients. MLE OR 3.0879 (95% CI 1.1683–8.1620, P = 0.022994). Firth OR 2.7147 (95% CI 1.1558–7.3486, PLRT P = 0.020918). The pooled contrast remains observational.
+
+The accompanying post hoc analysis compares six- and five-gene ranks and fits both component-by-treatment interactions in a cohort-adjusted logistic model. Its Wald P value is nominal. This analysis is outside the original BH families.
+
+## Integrity
+
+Run Python without optimization so assertions are active. From the extracted directory run `sha256sum -c SHA256SUMS.txt` or use an equivalent binary SHA-256 check. Each snapshot has its own manifest. The archive preserves source LF and CRLF endings. The repository disables automatic newline conversion to preserve these bytes. A DOI metadata commit on main follows the tagged snapshot after Zenodo assigns a version DOI.

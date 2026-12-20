@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """
-Standalone 5-Second Reviewer Replication Script (v1.1.2)
+Standalone Reviewer Replication Script (v1.1.3)
 ========================================================
 Manuscript:
   "bHLH TCF4 vascular-stromal program associates with neoadjuvant immunotherapy
@@ -13,7 +13,7 @@ Runs strictly from the included de-identified files in data/:
   - data/Supplementary_Tables_npjBC.xlsx
   - data/v4_extended64_table2_fdr.csv
 
-Reproduces 16 locked manuscript assertions with zero external downloads:
+Reproduces 18 locked manuscript assertions with zero external downloads:
    1. Lead primary interaction: TNBC TCF4-Niche x IO (n=152)
    2. Proliferation-adjusted interaction: +MKI67 (TNBC n=152)
    3. Proliferation-adjusted interaction: +Mitotic_Score (TNBC n=152)
@@ -30,6 +30,8 @@ Reproduces 16 locked manuscript assertions with zero external downloads:
   14. Single-sample within-sample rank score: TNBC IO AUC (n=50) & Firth P_int (n=152)
   15. Table_S0 Part A vs Part B MammaPrint (MP1/MP2) zero-drift reconciliation
   16. Table_S5 m=64 extended BH-FDR exact recomputation (max error <= 1e-6)
+  17. S8A Keller separation and profile likelihood audit
+  18. S8N cohort-relaxed model and post hoc component diagnostic
 """
 
 from __future__ import annotations
@@ -279,9 +281,67 @@ def verify_table_s5_bh_fdr() -> Tuple[int, float]:
     return int(len(ext64)), max_err
 
 
+def audit_sensitivity():
+    """Recompute S8A and S8N. Check free score residuals and profile endpoints."""
+    import json
+    df=pd.read_csv(DATA_CSV)
+    df=df[(df.is_IO==1)|(df.is_Chemo_Ctrl==1)]
+    a=openpyxl.load_workbook(TABLES_XLSX,data_only=True).worksheets[-1]
+    for i in [*range(3,15),323]:
+     allhr=9<=i<=14
+     d=df if allhr else df[df.is_TNBC==1]
+     assert d.ResearchID.nunique()==len(d)==(348 if allhr else 152)
+     x,t,c=d.TCF4_Niche_z,d.is_IO,d.is_Durva
+     z=d[a.cell(i,11).value.split()[0]] if i!=323 else c
+     X=np.column_stack([np.ones(len(d)),x,t,x*t,c]+([d.hr] if allhr else [])+([x*c] if i==323 else [] if z.equals(c) else [z])+[z*t]).astype(float)
+     y=d.non_pCR.to_numpy(float)
+     if i==6:assert list(y[(d.mp_bin==0)&(t==1)])==[1]*4
+     m=sm.Logit(y,X).fit(disp=False,maxiter=35)
+     ok=bool(m.mle_retvals['converged'])
+     f=fit_firth_logistic(X,y);n=fit_firth_logistic(X,y,3,0.,f['beta'])
+     p=firth_profile_ci_and_plrt(X,y,3,f)
+     def err(b,j=None):
+      u=_firth_ll_and_score(b['beta'],X,y)[1]
+      return max(abs(u if j==None else np.delete(u,j)))
+     errmax=max(err(f),err(n,3))
+     for k in ['CI_lo','CI_hi']:
+      q=fit_firth_logistic(X,y,3,math.log(p[k]),f['beta'])
+      errmax=max(errmax,err(q,3))
+      assert abs(2*(f['pen_ll']-q['pen_ll'])-stats.chi2.ppf(.95,1))<.0001
+     assert errmax<1e-7 and ok==(i!=6)
+     r=[float(np.exp(m.params[3])),*np.exp(m.conf_int()[3]),m.pvalues[3]]
+    
+     if i!=323:
+      assert abs(p['OR']-a.cell(i,8).value)<.00006 and abs(p['PLRT_P']-a.cell(i,10).value)<1e-7
+      if ok:assert abs(r[0]-a.cell(i,5).value)<.00006
+      assert [a.cell(i,j).value for j in (13,15,16,17)]==[ok,True,True,False]
+      assert np.allclose([p['CI_lo'],p['CI_hi']],json.loads(a.cell(i,9).value),rtol=0,atol=.00006)
+      if i==6:
+       assert a['B6'].value=='Keller_MP_x_IO' and '4/4 non-pCR' in a['N6'].value
+       assert abs(p['OR']-3.757434)<1e-5 and abs(p['PLRT_P']-.002834655)<1e-7
+     else:
+      assert a['A323'].value=='Pooled_common_score_x_IO' and a['D323'].value==152
+      assert [a.cell(i,j).value for j in range(16,20)]==[True,True,True,False]
+      assert np.allclose(r,[3.087921,1.168252,8.161984,.022993698],atol=1e-6,rtol=0)
+      assert np.allclose(r,[a['J323'].value,*json.loads(a['K323'].value),a['L323'].value],atol=1e-6,rtol=0)
+      fp=[p['OR'],p['CI_lo'],p['CI_hi'],p['PLRT_P']]
+      assert np.allclose(fp,[a['M323'].value,*json.loads(a['N323'].value),a['O323'].value],atol=1e-6,rtol=0)
+      assert np.allclose(fp,[2.714688,1.155766,7.348644,.020918292],atol=1e-5,rtol=0)
+    print("17. S8A: 12 Keller fits, MP1 IO 4/4 non-pCR, TNBC MP MLE nonconvergent (expected), Firth OR 3.7574, PLRT P 0.002835. Zero fallback.")
+    print(f"18. S8N: common score-by-IO interaction, MLE {r[0]:.6f}, P {r[3]:.8f}, Firth {fp[0]:.6f}, PLRT P {fp[3]:.8f}")
+    import statsmodels.formula.api as sf
+    rho=d.TCF4_Niche_z.corr(d.Niche_noTCF4_z,method='spearman')
+    joint=sf.logit("non_pCR ~ TCF4_z*is_IO + Niche_noTCF4_z*is_IO + is_Durva",d).fit(disp=False)
+    key='TCF4_z:is_IO'
+    limits=np.exp(joint.conf_int().loc[key])
+    assert joint.mle_retvals["converged"] and abs(rho-.98790656)<1e-6
+    assert np.allclose([np.exp(joint.params[key]),*limits,joint.pvalues[key]],[2.23655,.6995,7.1506,.174656],atol=.0001)
+    print("Post hoc attribution: rho",rho,"conditional interaction OR",np.exp(joint.params[key]),"CI",list(map(float,limits)),"Wald P",joint.pvalues[key])
+
 def main() -> None:
+    if not __debug__: raise RuntimeError("Assertions require normal Python mode")
     print("=" * 82)
-    print("STANDALONE REPLICATION (v1.1.2): bHLH TCF4 Vascular-Stromal Program in TNBC")
+    print("STANDALONE REPLICATION (v1.1.3): bHLH TCF4 Vascular-Stromal Program in TNBC")
     print("=" * 82)
     pt = pd.read_csv(DATA_CSV)
     pt["ResearchID"] = pt["ResearchID"].astype(str)
@@ -367,9 +427,10 @@ def main() -> None:
     assert round(r_gpl20078["Firth_OR"], 2) == 3.59 and round(r_gpl20078["Firth_PLRT_P"], 4) == 0.0036
     assert round(auc_ss_rank, 3) == 0.761 and round(r_ss_rank["Firth_PLRT_P"], 4) == 0.0006
     assert s0_chk["total_diff"] == 0
+    audit_sensitivity()
     assert m_s5 == 64 and max_err_s5 <= 1e-6
 
-    print("\n[All 16 replication checks passed within specified tolerances — ALL PASS]")
+    print("\n[18/18 replication checks passed within specified tolerances — ALL PASS]")
 
 
 if __name__ == "__main__":

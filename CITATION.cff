@@ -1,9 +1,7 @@
 cff-version: 1.2.0
 message: "If you use this code or data package, please cite the accompanying manuscript and Zenodo archive."
 title: "bHLH TCF4 vascular-stromal program associates with neoadjuvant immunotherapy nonresponse in triple-negative breast cancer"
-version: "1.1.2"
-doi: "10.5281/zenodo.25433131"
-# v1.1.2 adds the Table S8A Keller_MP_x_IO separation and convergence audit with Firth inference and the Table S8N cohort-relaxed sensitivity model.
+version: "1.1.3"
 repository-code: "https://github.com/shx1001986-cell/tnbc-tcf4-vascular-stromal-icb"
 date-released: "2026-12-20"
 license: MIT
@@ -14,12 +12,15 @@ authors:
     affiliation: "Department of Radiation Oncology, The First Hospital of Lanzhou University, Lanzhou 730000, Gansu, China"
   - family-names: "Guo"
     given-names: "Juanjuan"
+    orcid: "https://orcid.org/0009-0002-1194-1087"
     affiliation: "The First Clinical Medical College, Lanzhou University, Lanzhou 730000, Gansu, China"
   - family-names: "Zhang"
     given-names: "Xiaobin"
+    orcid: "https://orcid.org/0009-0000-0424-449X"
     affiliation: "Department of Breast Surgery, The First Hospital of Lanzhou University, Lanzhou 730000, Gansu, China"
   - family-names: "Ma"
     given-names: "Qinqin"
+    orcid: "https://orcid.org/0009-0006-8534-2174"
     affiliation: "The First Clinical Medical College, Lanzhou University, Lanzhou 730000, Gansu, China"
   - family-names: "Su"
     given-names: "Fei"
@@ -27,6 +28,7 @@ authors:
     affiliation: "Department of Oncology, The First Hospital of Lanzhou University, Lanzhou 730000, Gansu, China"
   - family-names: "Yang"
     given-names: "Jingru"
+    orcid: "https://orcid.org/0000-0003-1493-6910"
     email: "ldyy_yangjr@lzu.edu.cn"
     affiliation: "Department of Oncology, The First Hospital of Lanzhou University, Lanzhou 730000, Gansu, China"
 keywords:
