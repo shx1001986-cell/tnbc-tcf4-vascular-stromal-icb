@@ -3,7 +3,7 @@
 [![License: MIT](https://img.shields.io/badge/License-MIT-blue.svg)](LICENSE)
 [![Python 3.12](https://img.shields.io/badge/Python-3.12-3776AB.svg)](requirements.txt)
 
-[GitHub](https://github.com/shx1001986-cell/tnbc-tcf4-vascular-stromal-icb)
+[GitHub](https://github.com/shx1001986-cell/tnbc-tcf4-vascular-stromal-icb) | [![Zenodo v1.1.3](https://zenodo.org/badge/DOI/10.5281/zenodo.25433725.svg)](https://doi.org/10.5281/zenodo.25433725)
 
 v1.1.3 extends replication to 18 checks, including the Table S8A separation audit and Table S8N cohort-relaxed analysis, and updates author identifiers, the data dictionary and file integrity checks.
 
