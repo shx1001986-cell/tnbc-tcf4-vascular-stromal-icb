@@ -3,7 +3,7 @@
 [![License: MIT](https://img.shields.io/badge/License-MIT-blue.svg)](LICENSE)
 [![Python 3.12](https://img.shields.io/badge/Python-3.12-3776AB.svg)](requirements.txt)
 
-[GitHub](https://github.com/shx1001986-cell/tnbc-tcf4-vascular-stromal-icb) | [![Zenodo v1.1.4](https://zenodo.org/badge/DOI/10.5281/zenodo.25433725.svg)](https://doi.org/10.5281/zenodo.25433725)
+[GitHub](https://github.com/shx1001986-cell/tnbc-tcf4-vascular-stromal-icb) | [![Zenodo v1.1.4](https://zenodo.org/badge/DOI/10.5281/zenodo.25569334.svg)](https://doi.org/10.5281/zenodo.25569334)
 
 Release v1.1.4: update author metadata to 5-author roster and add dual affiliation for Hongxin Su. (Prior release extended replication to 18 checks, including the Table S8A separation audit and Table S8N cohort-relaxed analysis.)
 
