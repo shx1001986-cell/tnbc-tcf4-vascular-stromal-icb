@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """
-Standalone Reviewer Replication Script (v1.1.3)
+Standalone Reviewer Replication Script (v1.1.4)
 ========================================================
 Manuscript:
   "bHLH TCF4 vascular-stromal program associates with neoadjuvant immunotherapy
@@ -341,7 +341,7 @@ def audit_sensitivity():
 def main() -> None:
     if not __debug__: raise RuntimeError("Assertions require normal Python mode")
     print("=" * 82)
-    print("STANDALONE REPLICATION (v1.1.3): bHLH TCF4 Vascular-Stromal Program in TNBC")
+    print("STANDALONE REPLICATION (v1.1.4): bHLH TCF4 Vascular-Stromal Program in TNBC")
     print("=" * 82)
     pt = pd.read_csv(DATA_CSV)
     pt["ResearchID"] = pt["ResearchID"].astype(str)

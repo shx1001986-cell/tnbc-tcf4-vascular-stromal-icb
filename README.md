@@ -3,16 +3,16 @@
 [![License: MIT](https://img.shields.io/badge/License-MIT-blue.svg)](LICENSE)
 [![Python 3.12](https://img.shields.io/badge/Python-3.12-3776AB.svg)](requirements.txt)
 
-[GitHub](https://github.com/shx1001986-cell/tnbc-tcf4-vascular-stromal-icb) | [![Zenodo v1.1.3](https://zenodo.org/badge/DOI/10.5281/zenodo.25433725.svg)](https://doi.org/10.5281/zenodo.25433725)
+[GitHub](https://github.com/shx1001986-cell/tnbc-tcf4-vascular-stromal-icb) | [![Zenodo v1.1.4](https://zenodo.org/badge/DOI/10.5281/zenodo.25433725.svg)](https://doi.org/10.5281/zenodo.25433725)
 
-v1.1.3 extends replication to 18 checks, including the Table S8A separation audit and Table S8N cohort-relaxed analysis, and updates author identifiers, the data dictionary and file integrity checks.
+Release v1.1.4: update author metadata to 5-author roster and add dual affiliation for Hongxin Su. (Prior release extended replication to 18 checks, including the Table S8A separation audit and Table S8N cohort-relaxed analysis.)
 
 The previous release added the Table S8A Keller_MP_x_IO separation and convergence audit with Firth inference and the Table S8N cohort-relaxed sensitivity model.
 
-Official reproducible code and de-identified source data repository (**Release `v1.1.3`**) accompanying the manuscript:
+Official reproducible code and de-identified source data repository (**Release `v1.1.4`**) accompanying the manuscript:
 
 > **bHLH *TCF4* vascular–stromal program associates with neoadjuvant immunotherapy nonresponse in triple-negative breast cancer**  
-> Hongxin Su¹<sup>,†</sup>, Juanjuan Guo²<sup>,†</sup>, Xiaobin Zhang³<sup>,†</sup>, Qinqin Ma², Fei Su⁴, and Jingru Yang⁴<sup>,\*</sup>  
+> Hongxin Su¹<sup>,</sup>²<sup>,†</sup>, Juanjuan Guo²<sup>,†</sup>, Xiaobin Zhang³<sup>,†</sup>, Qinqin Ma², and Jingru Yang⁴<sup>,\*</sup>  
 > ¹Department of Radiation Oncology, The First Hospital of Lanzhou University, Lanzhou 730000, Gansu, China  
 > ²The First Clinical Medical College, Lanzhou University, Lanzhou 730000, Gansu, China  
 > ³Department of Breast Surgery, The First Hospital of Lanzhou University, Lanzhou 730000, Gansu, China  
@@ -55,7 +55,7 @@ Expected verified output (zero numerical drift against Table 1, Table 2, and Sup
 .
 ├── README.md                                         # Overview, replication guide, and public accessions
 ├── LICENSE                                           # MIT License
-├── CITATION.cff                                      # Standardized citation metadata (v1.1.3)
+├── CITATION.cff                                      # Standardized citation metadata (v1.1.4)
 ├── .gitattributes                                    # Preserve deposited byte sequences
 ├── SHA256SUMS.txt                                    # SHA-256 checksums for all data and script files
 ├── requirements.txt                                  # Verified Python 3.12.13 dependencies
@@ -99,7 +99,7 @@ Raw bulk matrices, single-cell objects, spatial Visium slides, and ChIP-seq BED 
 - **License**: Released under the [MIT License](LICENSE).
 
 
-## Additional checks in v1.1.3
+## Additional checks in v1.1.4
 
 17. **Table S8A.** Refit all 12 Keller models. In the TNBC MP × IO model all four MP1 patients receiving IO had non-pCR. The conventional fit is expected to warn and fail convergence. Use the Firth estimate (OR 3.7574, profile 95% CI 1.5303–11.0658, PLRT P = 0.002835). The script checks full and constrained score residuals, both profile limits and fallback flags.
 18. **Table S8N-1.** Allow cohort-specific baseline score slopes and treatment main effects while estimating one score × IO interaction in 152 patients. MLE OR 3.0879 (95% CI 1.1683–8.1620, P = 0.022994). Firth OR 2.7147 (95% CI 1.1558–7.3486, PLRT P = 0.020918). The pooled contrast remains observational.
